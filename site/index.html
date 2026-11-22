@@ -1,5 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt">
-<head><meta charset="UTF-8"><title>Projeto IEI</title></head>
-<body><h1>Site a correr atras da Cache NGINX!</h1></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IEI 2026 — Arquitetura Web & Reverse Proxy Cache</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge">IEI 2026 • TP01 • Grupo 01</span>
+      <h1>Site Estático de Alta Performance com Caching</h1>
+      <p class="subtitle">
+        Arquitetura multi-contentor em Docker Compose com Reverse Proxy Cache (NGINX)
+        e servidor web backend isolado numa rede privada.
+      </p>
+      <div class="hero-actions">
+        <button id="btn-test-cache" class="btn primary">Testar Pedido & Ver Cabeçalhos</button>
+        <a href="#arquitetura" class="btn secondary">Ver Arquitetura</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Painel de Telemetria em Tempo Real -->
+    <section class="telemetry-panel" aria-label="Estado da Cache">
+      <div class="stat-card">
+        <span class="stat-label">Estado da Cache (X-Cache-Status)</span>
+        <strong id="cache-status" class="stat-value">A verificar...</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Tempo de Carregamento (DOM)</span>
+        <strong id="load-time" class="stat-value">-- ms</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Recursos Estáticos Carregados</span>
+        <strong id="asset-count" class="stat-value">--</strong>
+      </div>
+    </section>
+
+    <!-- Diagrama e Explicação da Arquitetura -->
+    <section id="arquitetura" class="card-section">
+      <h2>Arquitetura da Solução</h2>
+      <p>
+        O tráfego externo entra exclusivamente pela porta <code>8080</code> no contentor de <strong>Reverse Proxy Cache</strong>.
+        O servidor <strong>Backend NGINX</strong> permanece isolado na rede <code>internal_net</code>, servindo os ficheiros estáticos a partir de um volume <em>read-only</em>.
+      </p>
+      <div class="diagram-wrapper">
+        <img src="assets/arquitetura.svg" alt="Diagrama de rede entre Cliente, NGINX Cache e NGINX Backend" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Galeria de Ativos para Teste de Peso na Cache -->
+    <section class="card-section">
+      <h2>Ativos Estáticos & Teste de Carga</h2>
+      <p>
+        Estes recursos gráficos aumentam o <em>payload</em> HTTP para evidenciar o ganho de débito (<em>requests/sec</em>) e redução de latência entre <code>MISS</code> e <code>HIT</code>.
+      </p>
+      <div class="gallery-grid">
+        <figure class="gallery-item">
+          <img src="assets/node-cache.svg" alt="Ilustração do nó de cache em memória">
+          <figcaption>Camada 1: Reverse Proxy Cache (Porta 8080)</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img src="assets/node-backend.svg" alt="Ilustração do servidor backend isolado">
+          <figcaption>Camada 2: Backend NGINX (Rede Privada)</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Projeto 1 — Introdução à Engenharia Informática • Universidade de Aveiro (2026)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
 </html>
